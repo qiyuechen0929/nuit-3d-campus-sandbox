@@ -5,6 +5,8 @@
 
 [![Version](https://img.shields.io/badge/release-v1.0.0-1a232e?style=flat-square)](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox/releases/tag/v1.0.0)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-chenqiyue.kdns.fr-0f62fe?style=flat-square&logo=googlechrome&logoColor=white)](https://chenqiyue.kdns.fr)
+[![Powered by](https://img.shields.io/badge/Powered%20by-Gemini%204%20Neno-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://github.com/Kyrie11123/city-sandbox)
+[![Skill](https://img.shields.io/badge/Agent%20Skill-city--sandbox-6e40c9?style=flat-square&logo=github&logoColor=white)](https://github.com/Kyrie11123/city-sandbox)
 [![Blender](https://img.shields.io/badge/Blender-5.0-E87D0D?style=flat-square&logo=blender&logoColor=white)](https://www.blender.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL%20%2F%20glTF%202.0-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](./LICENSE)
@@ -68,6 +70,22 @@
 | `10` | **东软小镇 1–26 栋 · 学一食堂** | 东软小镇 | 西片 1–10 栋（浅白墙+深炭灰瓦坡顶）、东片 11–25 栋（浅灰白平顶+珊瑚橘红楼梯间塔楼）、26 栋石砖百叶高层、东软学一食堂（红陶砖+顶白百叶+白色门楼）与东软小镇新大门 |
 | `11` | **创业 18MALL · IT 创业园** | 商业区 | 圆形全景玻璃圆馆 + 8 根外柱 + 悬挑白色大圆盘屋顶 + 蓝色「国家级众创空间 创业 18 MALL」顶标 |
 | `12` | **南海大学城地铁站** | 交通 | 佛山地铁 3 号线真实地下站地面广场 + 4 座绯红金属门框玻璃出入口雨棚 + 「南海大学城站 F3 37」深灰楣牌 + 绯红立柱配金黄三角 FMETRO 标志 |
+
+---
+
+## 🤖 AI 驱动与制作流程（How It Was Built）
+
+本项目全程由 **Gemini 4 Neno** 自主编排完成，基于开源三维城市沙盘 Agent Skill **[`Kyrie11123/city-sandbox`](https://github.com/Kyrie11123/city-sandbox)** 的工程工作流深度定制与扩展，覆盖了从地理数据采集、实景照片查证、程序化贴图绘制、Blender 5.0 建模打包到 Web 前端渲染与线上全球加速部署的完整闭环：
+
+- **核心驱动模型**：**Gemini 4 Neno**
+- **依赖开源 Skill**：[`city-sandbox`](https://github.com/Kyrie11123/city-sandbox)（仓库地址：https://github.com/Kyrie11123/city-sandbox ）
+
+### 完整 5 步自动化制作流水线
+1. **地理选区与卫星底图校准**：通过 Overpass API 抓取广东东软学院校本部及东软小镇的 OpenStreetMap 矢量轮廓（82 栋建筑 + 运动场 + 水系 + 路网），下载并拼接 17/18 级 Esri 卫星影像，统一投影至校园中心米制坐标系（原点 `113.0185°E, 23.1395°N`）。
+2. **多源实景逐栋查证与纠偏**：结合学校官网 4K 航拍图集、75 处校园 360° VR 全景机位、实拍正面照与 18 级卫星瓦片，逐栋建立真实造型、配色与门头字牌对照台账（见 [`landmarks/campus_photo_ledger.md`](./landmarks/campus_photo_ledger.md)），对图书馆朝向、5 片彩虹篮球场分布、行政楼玻璃圆厅、佛山地铁 3 号线绯红站口、东软小镇分区配色与东南门比例逐一精准纠偏。
+3. **程序化高清贴图批量生成**：编写 [`scripts/generate_campus_textures.ps1`](./scripts/generate_campus_textures.ps1) 自动生成 28 张高清石砖、门窗、屋顶、场馆标线与招牌贴图（含 `圖 書 館`、`体 育 馆`、`精勤博学 学以致用`、`广东东软学院`、`创新融合进取`、`南海大学城站 F3 37`、`东软学一食堂`、`创业 18 MALL` 等）。
+4. **Blender 5.0 全自动精雕与 100% 同源打包**：通过 [`scripts/build_gdnst_campus.py`](./scripts/build_gdnst_campus.py) 调用 Blender 5.0 Python API (`bpy` / `bmesh`) 逐栋构建建筑几何体、屋顶、列柱廊、看台与精确 UV，调用 `pack_all()` 将全部 **30 张贴图** 打包进 `广东东软学院_3D校园.blend` 并导出 glTF 2.0 (`.glb`)，保证 Blender 工程与网页画面 100% 一致。
+5. **交互前端构建与双形态交付**：基于 Three.js 打造无滚动条浅色建筑展览馆前端，同时产出**离线双击单文件版**与**云端 9 级 `gzip_static` 拆包版**，自动部署至阿里云 ECS + Nginx HTTP/2 + Let's Encrypt ECC + Cloudflare 全球边缘加速节点，实现国内外秒开。
 
 ---
 
