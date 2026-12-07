@@ -1,0 +1,21 @@
+# Raw third-party reference photos & satellite tiles (excluded for clean open-source hygiene)
+data/ref_photos/
+data/ref_photos_v2/
+data/ref_photos_v3/
+data/ref_official/
+data/ref_official_arch/
+data/ref_nuit_all/
+data/ref_tiles_z18/
+data/user_photos/
+
+# Intermediate renders & build artifacts
+renders/
+web_deploy/
+
+# Blender & Python caches
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
