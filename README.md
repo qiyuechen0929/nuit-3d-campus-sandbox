@@ -3,7 +3,7 @@
 # 🏛️ 广东东软学院 · 3D 实景校园沙盘
 ### Guangdong Neusoft Institute (NUIT) — Interactive 3D Campus Sandbox
 
-[![Version](https://img.shields.io/badge/release-v1.0.0-1a232e?style=flat-square)](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/release-v1.1.0-1a232e?style=flat-square)](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox/releases/tag/v1.1.0)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-chenqiyue.kdns.fr-0f62fe?style=flat-square&logo=googlechrome&logoColor=white)](https://chenqiyue.kdns.fr)
 [![Powered by](https://img.shields.io/badge/Powered%20by-Gemini%204%20Neno-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://github.com/Kyrie11123/city-sandbox)
 [![Skill](https://img.shields.io/badge/Agent%20Skill-city--sandbox-6e40c9?style=flat-square&logo=github&logoColor=white)](https://github.com/Kyrie11123/city-sandbox)
@@ -16,6 +16,18 @@
 🌐 **在线立即体验（国内 / 海外均已接入全球边缘加速）**：**[https://chenqiyue.kdns.fr](https://chenqiyue.kdns.fr)**
 
 </div>
+
+---
+
+## 🎮 v1.1.0 全新互动玩法实机画廊
+
+| 冰蓝光学目镜角色 & 漫步系统 | 彩虹球场 NBA 2K 风格投篮（3D 抛物线辅助） |
+| :---: | :---: |
+| ![冰蓝光学目镜角色](./docs/screenshots/v11_01_ice_visor_avatar.png) | ![彩虹球场投篮](./docs/screenshots/v11_02_basketball_game.png) |
+
+| 大疆风格高速 FPV 无人机航拍 | 岭南阵雨天气 · 隐藏彩蛋 · GTA 雷达 |
+| :---: | :---: |
+| ![FPV无人机航拍](./docs/screenshots/v11_03_fpv_drone.png) | ![阵雨与彩蛋雷达](./docs/screenshots/v11_04_rain_badge_radar.png) |
 
 ---
 
@@ -48,6 +60,7 @@
 - **🎯 全校区实景覆盖（82 栋建筑 + 完整运动与水系地貌）**：涵盖校本部（A–P 座教学楼与宿舍、图书馆、体育馆、400m 田径场、5 片彩虹篮球场、行政楼、东南门、鹭湖/黄洞径水库）以及东侧 **东软小镇 1–26 栋、东软学一食堂、东软小镇新大门、创业 18MALL、IT 创业园、佛山地铁 3 号线南海大学城站**。
 - **🧩 Blender `.blend` 与 Web 100% 同源**：全部 **30 张高清建筑立面、招牌、球场标线、条纹草坪与 17/18 级卫星底图** 均在 Blender 材质节点内绑定精确 UV 并执行 `pack_all()` 打包进 `.blend` 工程，Web 端直接原样渲染导出的 `.glb`，打开 Blender 材质预览与网页画面完全一致。
 - **🏛️ 建筑展览馆级 UI 设计**：暖象牙纸面悬浮卡片、无滚动条 12 处全校导览目录、底置极简胶囊控制台，支持 **白昼 / 暮色 / 夜幕** 三时段大气光照、动态云层天空盒、湖面波光、平滑相机飞行与自动环绕漫游。
+- **🎮 全新 v1.1.0 沉浸互动体验**：新增 **GTA 风格第三/第一人称漫步（冰蓝光学目镜动捕角色）**、**彩虹球场投篮 & 足球场射门小游戏**、**大疆风格 58 m/s 高速 FPV 无人机**、**12 枚全校隐藏彩蛋**、**GTA 左下角实时小地图雷达**、**晴/岭南阵雨/落花动态天气**、**6 段电影级宣传片运镜**、**真·全校共享 3D 许愿灯（云端 API）**、**零外链 Web Audio 空间音效 & Lo-Fi 校园电台**、**明信片拍照模式** 与 **手机端多点触控虚拟摇杆适配**。
 - **⚡ 双形态交付（离线单文件 + 云端秒开）**：
   - **离线版**：单个 `.html` 文件双击即开（`file://` 协议零外网依赖，内嵌 Three.js 与 `.glb`）。
   - **云端版**：拆包二进制 `.glb` + 9 级 `gzip_static` 预压缩（模型仅 **2.40 MB**）+ HTTP/2 & HTTP/3 + Cloudflare 全球边缘缓存，国内外均可稳定高速访问。
@@ -116,7 +129,7 @@ flowchart LR
 
 ### 1. 直接体验（无需任何环境）
 - **在线访问**：打开 [https://chenqiyue.kdns.fr](https://chenqiyue.kdns.fr)
-- **离线打开**：在 [Releases v1.0.0](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox/releases/tag/v1.0.0) 下载 `广东东软学院_3D校园沙盘.html`，双击用任意现代浏览器（Edge / Chrome / Firefox）即可离线流畅漫游。
+- **离线打开**：在 [Releases v1.1.0](https://github.com/qiyuechen0929/nuit-3d-campus-sandbox/releases/tag/v1.1.0) 下载 `广东东软学院_3D校园沙盘.html`，双击用任意现代浏览器（Edge / Chrome / Firefox）即可离线流畅漫游。
 - **Blender 编辑**：使用 **Blender 5.0+** 打开 `models/广东东软学院_3D校园.blend`，切换至「材质预览（Material Preview）」或「渲染视图（Rendered）」即可看到与网页 100% 一致的全部建筑与贴图。
 
 ### 2. 从源码一键重建全部贴图、`.blend` 与网页

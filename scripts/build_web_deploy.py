@@ -7,9 +7,11 @@ OUT_DIR = os.path.join(PROJECT_DIR, "web_deploy")
 ASSETS_DIR = os.path.join(OUT_DIR, "assets")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
-# 1. Copy binary GLB and Three.js vendor scripts (fast parallel HTTP/2 loading, zero base64 +33% bloat!)
+# 1. Copy binary GLBs and Three.js vendor scripts (fast parallel HTTP/2 loading, zero base64 +33% bloat!)
 src_glb = os.path.join(PROJECT_DIR, "web", "assets", "gdnst_campus.glb")
 shutil.copy2(src_glb, os.path.join(ASSETS_DIR, "gdnst_campus.glb"))
+src_av = os.path.join(PROJECT_DIR, "web", "assets", "avatar_human.glb")
+shutil.copy2(src_av, os.path.join(ASSETS_DIR, "avatar_human.glb"))
 
 vendor_dir = os.path.join(PROJECT_DIR, "web", "vendor")
 for fn in ("three.min.js", "OrbitControls.js", "GLTFLoader.js"):
@@ -25,8 +27,17 @@ html = html.replace("<script>__THREE_JS__</script>", '<script src="/assets/three
 html = html.replace("<script>__ORBIT_CONTROLS_JS__</script>", '<script src="/assets/OrbitControls.js"></script>')
 html = html.replace("<script>__GLTF_LOADER_JS__</script>", '<script src="/assets/GLTFLoader.js"></script>')
 html = html.replace('const GLB_BASE64 = "__GLB_BASE64__";', "")
+html = html.replace('const AVATAR_GLB_B64 = "__AVATAR_GLB_B64__";', "")
 html = html.replace('const SAT_WIDE_B64 = "__SAT_WIDE_B64__";', "")
 html = html.replace('const SAT_Z18_B64 = "__SAT_Z18_B64__";', "")
+
+old_av_loader = """    const aStr = atob(AVATAR_GLB_B64);
+    const aBytes = new Uint8Array(aStr.length);
+    for (let i = 0; i < aStr.length; i++) aBytes[i] = aStr.charCodeAt(i);"""
+old_av_parse = '    new THREE.GLTFLoader().parse(aBytes.buffer, "", (gltf) => {'
+new_av_load = '    new THREE.GLTFLoader().load("/assets/avatar_human.glb?v=20261208", (gltf) => {'
+assert old_av_loader in html and old_av_parse in html, "old_av_loader not found!"
+html = html.replace(old_av_loader, "").replace(old_av_parse, new_av_load)
 
 old_loader = """  // Decode & Load Blender 5.0 GLB
   const binStr = atob(GLB_BASE64);

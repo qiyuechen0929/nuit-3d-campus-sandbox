@@ -1702,8 +1702,7 @@ def main():
                 create_textured_quad("LM_H_HtmlSign", (cx_w, min(ys) - 0.45, 5.6), Vector((1, 0, 0)), Vector((0, 0, 1)), 8.5, 3.0, col_bldg, mats["sign_html"], parent=h_root)
             elif wid == 1427692164:
                 # J5座高层 & 学四饭堂 (user Photo 794_2.png): 11-story stone-brick dorm tower + ground-floor '学四饭堂' portico!
-                j5_root = create_pitched_campus_building(f"Teach_{wid}_J5座_学四饭堂", pts, 36.0, col_lm, mats["plinth_granite"], mats["facade_dorm_white"], mats["cornice_white"], mats["roof_concrete"], pitch_h=0.8)
-                create_textured_quad("LM_J5_Canteen4Sign", (cx_w, min(ys) - 0.45, 4.8), Vector((1, 0, 0)), Vector((0, 0, 1)), 10.0, 3.4, col_lm, mats["sign_canteen4"], parent=j5_root)
+                j5_root = create_pitched_campus_building(f"Teach_{wid}_J5座", pts, 36.0, col_lm, mats["plinth_granite"], mats["facade_dorm_white"], mats["cornice_white"], mats["roof_concrete"], pitch_h=0.8)
             elif cy_w > 220.0 and -35.0 <= cx_w <= 65.0:
                 # A座 / B座 临湖半岛 (user Photo 795_2.png): white stucco + slate-blue ground/top bands + green glass!
                 create_pitched_campus_building(f"Teach_{wid}_AB座", pts, 15.5, col_bldg, mats["plinth_granite"], mats["facade_ab_cream"], mats["cornice_white"], mats["roof_charcoal"], pitch_h=2.0)
