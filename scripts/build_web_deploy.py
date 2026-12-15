@@ -47,7 +47,7 @@ old_loader = """  // Decode & Load Blender 5.0 GLB
   new THREE.GLTFLoader().parse(bytes.buffer, "", (gltf) => {"""
 
 new_loader = """  // Load binary Blender 5.0 GLB directly over HTTP/2 (fast & cached!)
-  new THREE.GLTFLoader().load("/assets/gdnst_campus.glb?v=20261207", (gltf) => {"""
+  new THREE.GLTFLoader().load("/assets/gdnst_campus.glb?v=20261215", (gltf) => {"""
 
 assert old_loader in html, "old_loader block not found!"
 html = html.replace(old_loader, new_loader)
